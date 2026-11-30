@@ -747,6 +747,11 @@ function buildFilm(m) {
     .to(aim, { opacity: 0, duration: 0.18 }, 0)
     .to([eyebrow, hint], { opacity: 0, duration: 0.2, ease: 'power1.out' }, 0);
 
+  // Start the song the moment the arrow touches the heart
+  t.add(() => {
+    const bgm = document.getElementById('bgm');
+    if (bgm) bgm.play().catch(() => {});
+  }, 0.26);
   t.add(burstHearts, 0.26)
     .to(target, { x: 7, y: -9, duration: 0.06, ease: 'power2.out' }, 0.26)
     .to(target, { x: 0, y: 0, duration: 0.32, ease: 'power2.out' }, 0.32)

@@ -15,6 +15,10 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
   <script>document.documentElement.classList.add('js')</script>
   <link rel="stylesheet" href="./birthday.css" />
+  <style>
+    /* Keep each headline word on one line so "Birthday" never breaks or gets clipped */
+    .hl__word { white-space: nowrap; }
+  </style>
 </head>
 <body>
   <main class="scene">
@@ -189,14 +193,19 @@
   <audio id="bgm" src="Song.mp3.mp3" loop preload="auto"></audio>
   <script>
     // Slow the whole animation down (0.6 = 60% speed; lower = slower)
-    if (window.gsap) gsap.globalTimeline.timeScale(0.6);
+    if (window.gsap) gsap.globalTimeline.timeScale(0.5);
   </script>
   <script>
     // Music starts on the first tap/click (browsers block autoplay without a gesture)
-    document.addEventListener('pointerdown', function () {
-      const a = document.getElementById('bgm');
-      if (a) a.play().catch(function () {});
-    }, { once: true });
+    (function () {
+      function startMusic() {
+        const a = document.getElementById('bgm');
+        if (a && a.paused) a.play().catch(function (err) { console.log('music blocked:', err); });
+      }
+      ['pointerdown', 'touchstart', 'click', 'keydown'].forEach(function (ev) {
+        document.addEventListener(ev, startMusic, { once: true, passive: true });
+      });
+    })();
   </script>
   <script src="./birthday.js" defer></script>
 </body>
