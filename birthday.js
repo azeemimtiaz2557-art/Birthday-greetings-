@@ -750,7 +750,16 @@ function buildFilm(m) {
   // Start the song the moment the arrow touches the heart
   t.add(() => {
     const bgm = document.getElementById('bgm');
-    if (bgm) bgm.play().catch(() => {});
+    if (!bgm) return;
+    // Start very quiet, then fade up to full volume over about 7 seconds
+    bgm.volume = 0;
+    bgm.play().catch(() => {});
+    let v = 0;
+    const fade = setInterval(() => {
+      v = Math.min(1, v + 0.02);
+      bgm.volume = v;
+      if (v >= 1) clearInterval(fade);
+    }, 150);
   }, 0.26);
   t.add(burstHearts, 0.26)
     .to(target, { x: 7, y: -9, duration: 0.06, ease: 'power2.out' }, 0.26)

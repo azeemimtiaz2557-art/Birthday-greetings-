@@ -18,6 +18,8 @@
   <style>
     /* Keep each headline word on one line so "Birthday" never breaks or gets clipped */
     .hl__word { white-space: nowrap; }
+    /* Phones: shrink the headline so "Happy Birthday" fits the screen width */
+    @media (max-width: 600px) { .headline { zoom: 0.62; } }
   </style>
 </head>
 <body>
