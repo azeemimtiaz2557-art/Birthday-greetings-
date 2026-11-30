@@ -19,7 +19,8 @@
     /* Keep each headline word on one line so "Birthday" never breaks or gets clipped */
     .hl__word { white-space: nowrap; }
     /* Phones: shrink the headline so "Happy Birthday" fits the screen width */
-    @media (max-width: 600px) { .headline { zoom: 0.62; } }
+    /* Stop the mask from cutting off the bottoms of letters like "y" */
+    .mask, .hl__line { overflow: visible !important; }
   </style>
 </head>
 <body>
@@ -196,6 +197,18 @@
   <script>
     // Slow the whole animation down (0.6 = 60% speed; lower = slower)
     if (window.gsap) gsap.globalTimeline.timeScale(0.5);
+    // Shrink the headline so it always fits the screen width (works on any phone)
+    function fitHeadline() {
+      const h = document.getElementById('headline');
+      if (!h) return;
+      h.style.zoom = 1;
+      const natural = h.scrollWidth;
+      const avail = window.innerWidth * 0.9;
+      h.style.zoom = Math.min(1, avail / natural);
+    }
+    window.addEventListener('resize', fitHeadline);
+    window.addEventListener('load', fitHeadline);
+    setTimeout(fitHeadline, 300);
   </script>
   <script>
     // Music starts on the first tap/click (browsers block autoplay without a gesture)
