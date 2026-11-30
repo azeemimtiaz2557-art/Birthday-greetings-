@@ -188,6 +188,10 @@
 
   <audio id="bgm" src="Song.mp3.mp3" loop preload="auto"></audio>
   <script>
+    // Slow the whole animation down (0.6 = 60% speed; lower = slower)
+    if (window.gsap) gsap.globalTimeline.timeScale(0.6);
+  </script>
+  <script>
     // Music starts on the first tap/click (browsers block autoplay without a gesture)
     document.addEventListener('pointerdown', function () {
       const a = document.getElementById('bgm');

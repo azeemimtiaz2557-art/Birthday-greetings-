@@ -567,6 +567,8 @@ function drawFinal() {
 }
 
 function splitWord(el) {
+  // Headline is shown as whole words (no per-letter split), so it never looks broken mid-animation
+  return [];
   const chars = [...el.textContent];
   el.textContent = '';
   return chars.map((c) => {
