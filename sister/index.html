@@ -846,5 +846,24 @@
   <div id="midnight-burst"></div>
 
   <script src="script.js"></script>
+  <audio id="bg-song" src="../Song.mp3.mp3" loop preload="auto"></audio>
+  <button id="song-btn" type="button" aria-label="Play or pause song" style="position:fixed;top:12px;left:12px;z-index:2147483647;width:42px;height:42px;border:0;border-radius:50%;background:#fff;font-size:20px;box-shadow:0 2px 8px #0005">🔇</button>
+  <script>
+  (function () {
+    var song = document.getElementById('bg-song'), btn = document.getElementById('song-btn');
+    function icon() { btn.textContent = song.paused ? '🔇' : '🎵'; }
+    function start(e) {
+      if (e.target === btn) return;
+      song.play().then(function () {
+        document.removeEventListener('click', start, true);
+        document.removeEventListener('keydown', start, true);
+      }).catch(function () {});
+    }
+    document.addEventListener('click', start, true);
+    document.addEventListener('keydown', start, true);
+    btn.onclick = function () { if (song.paused) song.play().catch(function () {}); else song.pause(); };
+    song.onplay = song.onpause = icon;
+  })();
+  </script>
 </body>
 </html>
