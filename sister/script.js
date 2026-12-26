@@ -116,6 +116,7 @@ function submitBirthdayDate() {
 
   if (enteredDigits === TARGET_PASSCODE) {
     // Correct Passcode (2412) - Directly transition to the Surprise Question Screen
+    if (window.startSong) window.startSong();
     const danceGif = document.getElementById('dance-gif');
     if (danceGif) {
       danceGif.src = DANCE_GIF_URL;
